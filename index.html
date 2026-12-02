@@ -90,13 +90,26 @@
                 <p>Accedé más rápido desde tu teléfono.</p>
             </div>
 
-            <button
-                type="button"
-                id="instalar-app"
-                class="boton-instalar">
-                <span aria-hidden="true">📲</span>
-                Instalar
-            </button>
+<div class="instalacion-acciones">
+
+    <button
+        type="button"
+        id="instalar-app"
+        class="boton-instalar">
+        <span aria-hidden="true">📲</span>
+        Instalar APP
+    </button>
+
+    <button
+        type="button"
+        id="btn-activar-notificaciones"
+        class="boton-notificaciones"
+        hidden>
+        <span aria-hidden="true">🔔</span>
+        Activar avisos
+    </button>
+</div> 
+            
 <dialog id="popup-app-instalada" class="popup-app-instalada">
     <div class="contenido-popup-instalacion">
         <h3>¡La APP ya está instalada!</h3>
@@ -138,17 +151,6 @@
         </a>
 
     </nav>
-
-
-    <!-- BOTÓN PARA ACTIVAR NOTIFICACIONES -->
-    <button
-        type="button"
-        id="btn-activar-notificaciones"
-        class="boton-superior-pwa"
-        hidden>
-        🔔 Activar Avisos
-    </button>
-
 
     <!-- REGISTRO DEL SERVICE WORKER -->
     <script>
