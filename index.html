@@ -10,7 +10,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#071426">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <link rel="stylesheet" href="portada.css">
+    <link rel="stylesheet" href="prueba-portada.css">
 
     <meta name="description" content="Las Catitas: grabaciones y alabanzas.">
 
@@ -60,7 +60,7 @@
         <section class="cita-biblica">
             <div class="cita-icono" aria-hidden="true">✦</div>
             <h2>"Todo lo que respira alabe a Jehová. Aleluya."</h2>
-                <h4></h4>Sal. 150:6</h4>
+                <h4>Sal. 150:6</h4>
             <span class="cita-linea"></span>
         </section>
 
@@ -90,18 +90,43 @@
                 <p>Accedé más rápido desde tu teléfono.</p>
             </div>
 
-            <button
-                type="button"
-                id="instalar-app"
-                class="boton-instalar">
-                <span aria-hidden="true">📲</span>
-                Instalar
-            </button>
+<div class="instalacion-acciones">
+
+    <button
+        type="button"
+        id="instalar-app"
+        class="boton-instalar">
+        <span aria-hidden="true">📲</span>
+        Instalar APP
+    </button>
+
+    <button
+        type="button"
+        id="btn-activar-notificaciones"
+        class="boton-notificaciones">
+        <span aria-hidden="true">🔔</span>
+        Activar avisos
+    </button>
+</div> 
+
+<!-- POPUP DE ESTADO DE INSTALACIÓN -->
 <dialog id="popup-app-instalada" class="popup-app-instalada">
     <div class="contenido-popup-instalacion">
         <h3>¡La APP ya está instalada!</h3>
         <p>Instalada en el teléfono.</p>
         <button type="button" id="cerrar-popup-instalada">
+            Entendido
+        </button>
+    </div>
+</dialog>
+<!-- POPUP DE ESTADO DE NOTIFICACIONES -->
+<dialog id="popup-notificaciones" class="popup-app-instalada">
+    <div class="contenido-popup-instalacion">
+        <h3 id="titulo-popup-notificaciones"></h3>
+
+        <p id="mensaje-popup-notificaciones"></p>
+
+        <button type="button" id="cerrar-popup-notificaciones">
             Entendido
         </button>
     </div>
@@ -138,17 +163,6 @@
         </a>
 
     </nav>
-
-
-    <!-- BOTÓN PARA ACTIVAR NOTIFICACIONES -->
-    <button
-        type="button"
-        id="btn-activar-notificaciones"
-        class="boton-superior-pwa"
-        hidden>
-        🔔 Activar Avisos
-    </button>
-
 
     <!-- REGISTRO DEL SERVICE WORKER -->
     <script>
@@ -251,20 +265,33 @@
         const btnActivarNotif =
             document.getElementById("btn-activar-notificaciones");
 
+const popupNotificaciones =
+    document.getElementById("popup-notificaciones");
 
+const tituloPopupNotificaciones =
+    document.getElementById("titulo-popup-notificaciones");
+
+const mensajePopupNotificaciones =
+    document.getElementById("mensaje-popup-notificaciones");
+
+const cerrarPopupNotificaciones =
+    document.getElementById("cerrar-popup-notificaciones");
+
+function mostrarPopupNotificaciones(titulo, mensaje) {
+    tituloPopupNotificaciones.textContent = titulo;
+    mensajePopupNotificaciones.textContent = mensaje;
+
+    popupNotificaciones.showModal();
+}
+
+cerrarPopupNotificaciones.addEventListener("click", () => {
+    popupNotificaciones.close();
+});
         function verificarEstadoNotificaciones() {
-            if (!btnActivarNotif) return;
+    if (!btnActivarNotif) return;
 
-            if (
-                Notification.permission === "granted" ||
-                Notification.permission === "denied"
-            ) {
-                btnActivarNotif.hidden = true;
-            } else {
-                btnActivarNotif.hidden = false;
-            }
-        }
-
+    btnActivarNotif.hidden = false;
+}
 
         verificarEstadoNotificaciones();
 
@@ -323,11 +350,28 @@
         }
 
 
-        if (btnActivarNotif) {
-            btnActivarNotif.addEventListener("click", () => {
-                solicitarYRegistrarNotificaciones();
-            });
+       if (btnActivarNotif) {
+    btnActivarNotif.addEventListener("click", () => {
+
+        if (Notification.permission === "granted") {
+            mostrarPopupNotificaciones(
+                "¡Avisos activados!",
+                "Las notificaciones ya están activadas en este dispositivo."
+            );
+            return;
         }
+
+        if (Notification.permission === "denied") {
+            mostrarPopupNotificaciones(
+                "Avisos bloqueados",
+                "Para recibir notificaciones, habilitá los permisos desde la configuración de este navegador."
+            );
+            return;
+        }
+
+        solicitarYRegistrarNotificaciones();
+    });
+}
 
 
         // RECEPCIÓN DE NOTIFICACIONES EN PRIMER PLANO
