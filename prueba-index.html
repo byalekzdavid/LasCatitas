@@ -60,7 +60,7 @@
         <section class="cita-biblica">
             <div class="cita-icono" aria-hidden="true">✦</div>
             <h2>"Todo lo que respira alabe a Jehová. Aleluya."</h2>
-                <h4></h4>Sal. 150:6</h4>
+                <h4>Sal. 150:6</h4>
             <span class="cita-linea"></span>
         </section>
 
@@ -103,18 +103,30 @@
     <button
         type="button"
         id="btn-activar-notificaciones"
-        class="boton-notificaciones"
-        hidden>
+        class="boton-notificaciones">
         <span aria-hidden="true">🔔</span>
         Activar avisos
     </button>
 </div> 
-            
+
+<!-- POPUP DE ESTADO DE INSTALACIÓN -->
 <dialog id="popup-app-instalada" class="popup-app-instalada">
     <div class="contenido-popup-instalacion">
         <h3>¡La APP ya está instalada!</h3>
         <p>Instalada en el teléfono.</p>
         <button type="button" id="cerrar-popup-instalada">
+            Entendido
+        </button>
+    </div>
+</dialog>
+<!-- POPUP DE ESTADO DE NOTIFICACIONES -->
+<dialog id="popup-notificaciones" class="popup-app-instalada">
+    <div class="contenido-popup-instalacion">
+        <h3 id="titulo-popup-notificaciones"></h3>
+
+        <p id="mensaje-popup-notificaciones"></p>
+
+        <button type="button" id="cerrar-popup-notificaciones">
             Entendido
         </button>
     </div>
@@ -253,7 +265,28 @@
         const btnActivarNotif =
             document.getElementById("btn-activar-notificaciones");
 
+const popupNotificaciones =
+    document.getElementById("popup-notificaciones");
 
+const tituloPopupNotificaciones =
+    document.getElementById("titulo-popup-notificaciones");
+
+const mensajePopupNotificaciones =
+    document.getElementById("mensaje-popup-notificaciones");
+
+const cerrarPopupNotificaciones =
+    document.getElementById("cerrar-popup-notificaciones");
+
+function mostrarPopupNotificaciones(titulo, mensaje) {
+    tituloPopupNotificaciones.textContent = titulo;
+    mensajePopupNotificaciones.textContent = mensaje;
+
+    popupNotificaciones.showModal();
+}
+
+cerrarPopupNotificaciones.addEventListener("click", () => {
+    popupNotificaciones.close();
+});
         function verificarEstadoNotificaciones() {
     if (!btnActivarNotif) return;
 
@@ -317,16 +350,22 @@
         }
 
 
-        if (btnActivarNotif) {
+       if (btnActivarNotif) {
     btnActivarNotif.addEventListener("click", () => {
 
         if (Notification.permission === "granted") {
-            alert("¡Las notificaciones ya están activadas en este dispositivo!");
+            mostrarPopupNotificaciones(
+                "¡Avisos activados!",
+                "Las notificaciones ya están activadas en este dispositivo."
+            );
             return;
         }
 
         if (Notification.permission === "denied") {
-            alert("Las notificaciones están bloqueadas. Para activarlas, ingresá a la configuración de permisos de este navegador y habilitá las notificaciones para Las Catitas.");
+            mostrarPopupNotificaciones(
+                "Avisos bloqueados",
+                "Para recibir notificaciones, habilitá los permisos desde la configuración de este navegador."
+            );
             return;
         }
 
