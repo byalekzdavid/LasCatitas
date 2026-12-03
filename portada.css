@@ -625,3 +625,43 @@ main {
     font-weight: bold;
     cursor: pointer;
 }
+
+
+
+
+
+/* =========================================
+   BOTONES DE INSTALACIÓN Y NOTIFICACIONES
+   ========================================= */
+
+.instalacion-acciones {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    gap: 9px;
+    min-width: 112px;
+}
+
+.instalacion-acciones button {
+    width: 100%;
+    min-height: 45px;
+    padding: 8px 10px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+}
+
+.boton-instalar {
+    min-height: 45px;
+}
+
+.boton-notificaciones {
+    border: 1px solid #d6b56d;
+    background: rgba(214, 181, 109, 0.12);
+    color: #f0d99a;
+}
+
+.boton-notificaciones[hidden] {
+    display: none !important;
+}
