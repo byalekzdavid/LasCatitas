@@ -255,18 +255,10 @@
 
 
         function verificarEstadoNotificaciones() {
-            if (!btnActivarNotif) return;
+    if (!btnActivarNotif) return;
 
-            if (
-                Notification.permission === "granted" ||
-                Notification.permission === "denied"
-            ) {
-                btnActivarNotif.hidden = true;
-            } else {
-                btnActivarNotif.hidden = false;
-            }
-        }
-
+    btnActivarNotif.hidden = false;
+}
 
         verificarEstadoNotificaciones();
 
@@ -326,10 +318,21 @@
 
 
         if (btnActivarNotif) {
-            btnActivarNotif.addEventListener("click", () => {
-                solicitarYRegistrarNotificaciones();
-            });
+    btnActivarNotif.addEventListener("click", () => {
+
+        if (Notification.permission === "granted") {
+            alert("¡Las notificaciones ya están activadas en este dispositivo!");
+            return;
         }
+
+        if (Notification.permission === "denied") {
+            alert("Las notificaciones están bloqueadas. Para activarlas, ingresá a la configuración de permisos de este navegador y habilitá las notificaciones para Las Catitas.");
+            return;
+        }
+
+        solicitarYRegistrarNotificaciones();
+    });
+}
 
 
         // RECEPCIÓN DE NOTIFICACIONES EN PRIMER PLANO
