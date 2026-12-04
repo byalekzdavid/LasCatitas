@@ -7,7 +7,7 @@
 body.pagina-alabanzas {
     min-height: 100vh;
     margin: 0;
-    padding: 24px 16px;
+    padding: 24px 16px 105px;
     color: #fffaf0;
     font-family: "Segoe UI", Arial, sans-serif;
     background:
@@ -267,7 +267,7 @@ body.pagina-alabanzas {
     background: #26374b;
 }
 
-/* NAVEGACIÓN */
+/* NAVEGACIÓN  anterior */
 
 .pagina-alabanzas .volver-inicio {
     display: block;
@@ -289,11 +289,101 @@ body.pagina-alabanzas {
     display: none !important;
 }
 
+/* NAVEGACIÓN INFERIOR */
+
+.pagina-alabanzas .navegacion {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: 720px;
+    min-height: 105px;
+    margin: auto;
+    padding: 13px 10px 15px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid rgba(214, 181, 109, .4);
+    border-bottom: 0;
+    border-radius: 45px 45px 0 0;
+    background: rgba(7, 20, 38, .94);
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, .3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.pagina-alabanzas .nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #e4eaf5;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pagina-alabanzas .nav-item + .nav-item::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    width: 2px;
+    background: rgba(214, 181, 109, .2);
+}
+
+.pagina-alabanzas .nav-icono {
+    font-size: 39px;
+    line-height: 1;
+}
+
+.pagina-alabanzas .nav-item.activo {
+    color: #d6b56d;
+}
+
+.pagina-alabanzas .nav-item.activo::after {
+    content: "";
+    position: absolute;
+    right: 12%;
+    bottom: -8px;
+    left: 12%;
+    height: 5px;
+    border-radius: 8px;
+    background: #d6b56d;
+    box-shadow: 0 0 12px rgba(214, 181, 109, .45);
+}
+@media (max-width: 600px) {
+    .pagina-alabanzas .navegacion {
+        min-height: 76px;
+        padding: 8px 8px 10px;
+        border-radius: 30px 30px 0 0;
+    }
+
+    .pagina-alabanzas .nav-item {
+        gap: 2px;
+        font-size: 11px;
+    }
+
+    .pagina-alabanzas .nav-icono {
+        font-size: 29px;
+    }
+
+    .pagina-alabanzas .nav-item.activo::after {
+        bottom: -5px;
+        height: 3px;
+    }
+}
+
+
 /* CELULARES */
 
 @media (max-width: 480px) {
     body.pagina-alabanzas {
-        padding: 14px 10px;
+        padding: 14px 10px 85px;
     }
 
     .pagina-alabanzas .marco-biblioteca {
