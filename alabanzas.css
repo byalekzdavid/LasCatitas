@@ -289,7 +289,9 @@ body.pagina-alabanzas {
     display: none !important;
 }
 
-/* NAVEGACIÓN INFERIOR */
+/* =========================================
+   NAVEGACIÓN INFERIOR
+   ========================================= */
 
 .pagina-alabanzas .navegacion {
     position: fixed;
