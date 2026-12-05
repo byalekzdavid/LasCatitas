@@ -168,9 +168,13 @@ function crearCategoria(categoria) {
                 audio.nombre.replace(/\.mp3$/i, "");
 
             if (reproductor.getAttribute("src") !== archivo) {
-                reproductor.src = archivo;
-                reproductor.load();
-            }
+               reproductor.src = archivo;
+               reproductor.load();
+             }
+/* para iniciar solo el audio es lo de abajo*/
+            reproductor.play().catch(error => {
+               console.warn("No se pudo iniciar la reproducción automáticamente:", error);
+             });
 
             document.querySelectorAll(".boton-grabacion")
                 .forEach(elemento => {
