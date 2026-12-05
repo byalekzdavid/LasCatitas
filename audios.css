@@ -334,7 +334,9 @@ body.pagina-audios {
     outline-offset: 3px;
 }
 
-/* NAVEGACIÓN INFERIOR */
+/* =========================================
+   NAVEGACIÓN INFERIOR
+   ========================================= */
 
 .pagina-audios .navegacion {
     position: fixed;
